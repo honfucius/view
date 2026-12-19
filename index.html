@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS2 CT 3D 擬真檢視器</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 透過 Import Map 載入 Three.js 與擴充模組 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D 畫布容器 -->
+  <div id="canvas-container"></div>
+
+  <!-- 拖曳檔案提示遮罩 -->
+  <div id="drop-overlay" class="hidden">
+    <div class="drop-box">放開滑鼠以載入 3D 模型（.glb / .gltf）</div>
+  </div>
+
+  <!-- 右上角介面顯示／隱藏切換按鈕 -->
+  <button
+    id="btn-toggle-ui"
+    class="btn-toggle-ui"
+    type="button"
+    aria-pressed="false"
+    aria-label="隱藏介面"
+    title="隱藏／顯示介面（快捷鍵 H）"
+  >
+    <svg class="icon-eye-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+      <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+      <line x1="1" y1="1" x2="23" y2="23"/>
+    </svg>
+    <svg class="icon-eye" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+    <span class="toggle-ui-label">隱藏介面 (H)</span>
+  </button>
+
+  <!-- 左上角標題與狀態 -->
+  <header class="hud-header">
+    <div class="badge">COUNTER-TERRORIST // 3D INSPECT</div>
+    <h1>CT OPERATOR VIEWER</h1>
+    <p id="model-status">正在載入 cs2_ct_operator.glb...</p>
+  </header>
+
+  <!-- 右側控制面板 -->
+  <aside class="control-panel">
+    <div class="panel-group">
+      <label class="group-title">模型管理</label>
+      <input type="file" id="file-input" accept=".glb,.gltf" hidden />
+      <button id="btn-upload" class="btn primary">匯入外部模型 (.glb / .gltf)</button>
+      <button id="btn-default-model" class="btn">載入內建 CT 模型</button>
+    </div>
+
+    <div class="panel-group">
+      <label class="group-title">場景光源預設</label>
+      <div class="btn-row">
+        <button class="btn light-btn active" data-preset="studio">攝影棚</button>
+        <button class="btn light-btn" data-preset="dust">沙漠日照</button>
+        <button class="btn light-btn" data-preset="night">夜間行動</button>
+      </div>
+    </div>
+
+    <div class="panel-group">
+      <label class="group-title" for="exposure-slider">
+        曝光度：<span id="exposure-value">1.25</span>
+      </label>
+      <input
+        type="range"
+        id="exposure-slider"
+        min="0.6"
+        max="2.2"
+        step="0.05"
+        value="1.25"
+      />
+    </div>
+
+    <div class="panel-group">
+      <label class="group-title">檢視控制</label>
+      <div class="btn-col">
+        <button id="btn-rotate" class="btn">自動旋轉：開啟</button>
+        <button id="btn-wireframe" class="btn">線框模式：關閉</button>
+        <button id="btn-reset" class="btn">重設視角</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 底部操作提示 -->
+  <footer class="hud-footer">
+    <span>左鍵拖曳：環繞旋轉</span>
+    <span>滾輪：縮放焦距</span>
+    <span>右鍵拖曳：平移視角</span>
+    <span>H 鍵：隱藏 / 顯示介面</span>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
